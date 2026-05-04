@@ -1,0 +1,41 @@
+-- CATEGORIES
+INSERT INTO CATEGORY VALUES (1, 'Engine Parts',     'Motorcycle');
+INSERT INTO CATEGORY VALUES (2, 'Electrical Parts', 'Motorcycle');
+INSERT INTO CATEGORY VALUES (3, 'Brake System',     'Car');
+INSERT INTO CATEGORY VALUES (4, 'Filters',          'General');
+INSERT INTO CATEGORY VALUES (5, 'Body & Frame',     'Motorcycle');
+
+-- PRODUCTS
+INSERT INTO PRODUCT VALUES (101,'Piston Ring Set', 'PRG-CD70-001', 1,  850,  550, 30, 5);
+INSERT INTO PRODUCT VALUES (102,'Clutch Plate Set','CPS-CD70-002', 1, 1200,  800, 20, 4);
+INSERT INTO PRODUCT VALUES (103,'CDI Unit',        'CDI-CG125-001',2, 1800, 1100, 15, 3);
+INSERT INTO PRODUCT VALUES (104,'Spark Plug NGK',  'SPK-NGK-B6HS', 2,  250,  140, 80,10);
+INSERT INTO PRODUCT VALUES (105,'Brake Disc Pad',  'BDP-ALTO-003', 3,  950,  600, 25, 5);
+INSERT INTO PRODUCT VALUES (106,'Oil Filter',      'OLF-UNIV-001', 4,  350,  200, 60, 8);
+INSERT INTO PRODUCT VALUES (107,'Air Filter',      'ARF-CD70-001', 4,  420,  260, 45, 6);
+INSERT INTO PRODUCT VALUES (108,'Chain Sprocket',  'CHS-CD70-001', 5,  680,  420,  3, 5);
+
+-- SUPPLIERS
+INSERT INTO SUPPLIER VALUES (1,'Al-Madina Traders',    'Zia Ur Rehman', '0300-1234567','Rawalpindi',0);
+INSERT INTO SUPPLIER VALUES (2,'Punjab Auto Parts',    'Khalid Mehmood','0321-9876543','Lahore',    0);
+INSERT INTO SUPPLIER VALUES (3,'Pak Motor Accessories','Tariq Hussain', '0333-5555555','Rawalpindi',0);
+
+-- CUSTOMERS
+INSERT INTO CUSTOMER VALUES (1,'Walk-In Customer','',           'CASH',      0,    0);
+INSERT INTO CUSTOMER VALUES (2,'Usman Workshop',  '0311-1111111','CREDIT', 50000,12000);
+INSERT INTO CUSTOMER VALUES (3,'Tariq Garage',    '0322-2222222','CREDIT', 30000, 5000);
+INSERT INTO CUSTOMER VALUES (4,'Bilal Mechanics', '0333-3333333','CASH',       0,    0);
+
+-- PURCHASE ORDERS & ITEMS
+INSERT INTO PURCHASE_ORDER VALUES (1001,1,DATE '2026-03-01',0,0,'PENDING');
+INSERT INTO PURCHASE_ITEM (po_item_id,po_id,product_id,quantity,unit_cost) VALUES (1,1001,101,20,550);
+INSERT INTO PURCHASE_ITEM (po_item_id,po_id,product_id,quantity,unit_cost) VALUES (2,1001,104,50,140);
+UPDATE PURCHASE_ORDER SET total_amount=(SELECT SUM(subtotal) FROM PURCHASE_ITEM WHERE po_id=1001) WHERE po_id=1001;
+
+-- SALE ORDERS & ITEMS
+INSERT INTO SALE_ORDER VALUES (2001,2,DATE '2026-03-05',0,0,'CREDIT');
+INSERT INTO SALE_ITEM (sale_item_id,sale_id,product_id,quantity,unit_price) VALUES (1,2001,101,5,850);
+INSERT INTO SALE_ITEM (sale_item_id,sale_id,product_id,quantity,unit_price) VALUES (2,2001,104,10,250);
+UPDATE SALE_ORDER SET total_amount=(SELECT SUM(subtotal) FROM SALE_ITEM WHERE sale_id=2001) WHERE sale_id=2001;
+
+COMMIT;
